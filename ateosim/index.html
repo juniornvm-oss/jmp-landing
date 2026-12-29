@@ -17,7 +17,7 @@
     --bg-3: #1a1a1a;
     --ink: #f4f1ec;
     --ink-dim: #a8a39c;
-    --ink-faint: #5c5852;
+    --ink-faint: #8a857e;
     --accent: #C0522A;
     --accent-bright: #d96135;
     --accent-deep: #8f3d1f;
@@ -471,7 +471,8 @@
     transition: transform 0.3s ease;
   }
   .faq-item.open .faq-icon { transform: rotate(45deg); }
-  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .faq-a { max-height: 0; overflow: hidden; visibility: hidden; transition: max-height 0.4s ease, visibility 0.4s; }
+  .faq-item.open .faq-a { visibility: visible; }
   .faq-a-inner {
     padding: 0 0 26px;
     color: var(--ink-dim);
@@ -523,7 +524,7 @@
   @media (min-width: 800px) { .foot-grid { grid-template-columns: 1.5fr 1fr 1fr; } }
   .foot-brand img { height: 32px; margin-bottom: 20px; }
   .foot-brand p { color: var(--ink-faint); font-size: 13px; line-height: 1.6; max-width: 280px; }
-  .foot-col h6 {
+  .foot-col h3 {
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.2em;
@@ -660,6 +661,7 @@
 })();
 </script>
 
+<main>
 <!-- SEÇÃO 1 — HERO -->
 <header class="hero">
   <div class="hero-image"></div>
@@ -796,31 +798,31 @@
       <h2 class="display">O que mais perguntam pra ela</h2>
       <div class="faq-list">
         <div class="faq-item">
-          <button class="faq-q">O cupom vale pra qual plano?
+          <button class="faq-q" aria-expanded="false">O cupom vale pra qual plano?
             <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
           </button>
           <div class="faq-a"><div class="faq-a-inner">Para o App JM Treino (R$ 249,90 → R$ 149,94/mês) — o desconto entra automaticamente no cadastro pelo botão desta página. Os planos presenciais têm condições direto no WhatsApp.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">O desconto é só no primeiro mês?
+          <button class="faq-q" aria-expanded="false">O desconto é só no primeiro mês?
             <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
           </button>
           <div class="faq-a"><div class="faq-a-inner">Não — vale todos os meses, até dezembro de 2026.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Preciso treinar na VSGold SkyMall?
+          <button class="faq-q" aria-expanded="false">Preciso treinar na VSGold SkyMall?
             <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
           </button>
           <div class="faq-a"><div class="faq-a-inner">Só nos planos presenciais. Com o app, você treina em qualquer academia.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Como funciona o app?
+          <button class="faq-q" aria-expanded="false">Como funciona o app?
             <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
           </button>
           <div class="faq-a"><div class="faq-a-inner">Avaliação inicial → protocolo individualizado → treino guiado exercício por exercício, com progressão acompanhada.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Posso mudar de plano depois?
+          <button class="faq-q" aria-expanded="false">Posso mudar de plano depois?
             <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
           </button>
           <div class="faq-a"><div class="faq-a-inner">Pode — a escada existe pra isso. Muita gente começa no app e evolui pro presencial.</div></div>
@@ -844,6 +846,11 @@
   </div>
 </section>
 
+<a class="wa-float" href="https://wa.me/5543996329538?text=Oi!%20Vim%20pelo%20At%C3%A9%20o%20Sim%20e%20tenho%20uma%20d%C3%BAvida." aria-label="Tirar dúvida no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+</main>
+
 <!-- FOOTER -->
 <footer>
   <div class="wrap">
@@ -853,13 +860,13 @@
         <p>Personal training estruturado em avaliação criteriosa, prescrição individualizada e acompanhamento contínuo. Presencial na VSGold SkyMall e em qualquer academia via app JM Treino.</p>
       </div>
       <div class="foot-col">
-        <h6>Contato</h6>
+        <h3>Contato</h3>
         <a href="https://wa.me/5543996329538">WhatsApp (43) 99632-9538</a>
         <a href="https://www.jmtreino.com.br" target="_blank" rel="noopener">www.jmtreino.com.br</a>
         <p>VSGold SkyMall · Londrina/PR</p>
       </div>
       <div class="foot-col">
-        <h6>Empresa</h6>
+        <h3>Empresa</h3>
         <p>Junior Mello Treinamentos</p>
         <p>CNPJ 62.103.402/0001-79</p>
         <p>CNAE 9313-1/00</p>
@@ -872,10 +879,6 @@
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/5543996329538?text=Oi!%20Vim%20pelo%20At%C3%A9%20o%20Sim%20e%20tenho%20uma%20d%C3%BAvida." aria-label="Tirar dúvida no WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-</a>
-
 <script>
   // FAQ accordion
   document.querySelectorAll('.faq-q').forEach(btn => {
@@ -883,6 +886,7 @@
       const item = btn.parentElement;
       const ans = item.querySelector('.faq-a');
       const open = item.classList.contains('open');
+      btn.setAttribute('aria-expanded', String(!open));
       if (open) {
         item.classList.remove('open');
         ans.style.maxHeight = '0';
